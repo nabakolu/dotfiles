@@ -50,6 +50,9 @@ c.input.partial_timeout = 20000
 # no wrapping when changin tabs
 c.tabs.wrap = True
 
+# closing last tab opens default page
+c.tabs.last_close = "blank"
+
 # set bookmarks as default page
 c.url.default_page = "about:blank"
 
