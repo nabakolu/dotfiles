@@ -6,6 +6,9 @@ if False:
     c = None
     config = None
 
+# fix startup crash
+os.environ["QTWEBENGINE_FORCE_USE_GBM"] = "0"
+
 c.tabs.background = True
 c.tabs.new_position.related = 'next'
 c.tabs.new_position.unrelated = 'next'
