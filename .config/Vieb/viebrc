@@ -40,7 +40,7 @@ set followfallbackaction=nothing
 set followlabelposition=center
 set nofollownewtabswitch
 set followsplitswitch
-set guifontsize=14
+set guifontsize=11
 set guifullscreennavbar=oninput
 set guifullscreentabbar=onupdate
 set guihidetimeout=2000
