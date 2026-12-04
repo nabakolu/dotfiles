@@ -30,10 +30,20 @@ local last_down, last_up = 0, 0
 local last_time = os.time()
 
 local function get_net_speed(cb)
-  if not active_interface then return end
+  if not active_interface then
+    if cb then
+      cb(0,0)
+    end
+    return
+  end
 
   local f = io.open("/proc/net/dev", "r")
-  if not f then return end
+  if not f then
+    if cb then
+      cb(0,0)
+    end
+    return
+  end
 
   for line in f:lines() do
     if line:match(active_interface .. ":") then
@@ -51,7 +61,10 @@ local function get_net_speed(cb)
       end
 
       last_down, last_up, last_time = down, up, now
-      if cb then cb(ds, us) end
+      if cb then
+        cb(ds, us)
+        break
+      end
     end
   end
 
